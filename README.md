@@ -38,6 +38,7 @@ npm run build
 
 ### 2026-12-17
 
+- [优化] 页面背景替换为红黑霓虹科技涂鸦壁纸：将「深色霓虹科技涂鸦壁纸_屏幕Flipper版.png」按站点红黑配色重新着色为 src/background.webp，全屏固定覆盖（叠加 30% 深色遮罩保证文字可读），替代原 572px 平铺灰白底纹；卡片与对话框底纹保持不变。
 - [优化] 粒子效果与 flippercn.com 1:1 对齐（canvas-nest v1.0.1 算法，color 0,205,205 / opacity 0.7 / count 99）：固定 99 个粒子与每帧 ±1px 位移，连线半径 ≈77.5px、鼠标感应半径 ≈141.4px，悬停在 100–141px 环形区域的粒子被缓慢牵引向鼠标，线宽与透明度随距离衰减，粒子点改为与对照站一致的 1px 深色点。
 - 完成 GitHub Pages 部署配置（Settings → Pages 的 Source 设为 GitHub Actions）。
 - 启用 GitHub Actions 作为 Pages 发布来源。
