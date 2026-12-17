@@ -1,140 +1,108 @@
-/* 独立粒子脚本：与 Telegram 涂鸦底图（CSS background）完全分开。
-   跟随行为恢复为此前版本：鼠标经过时，感应范围内的粒子被拉向鼠标并连线成网。
-   普通脚本而非 ES 模块，直接双击 index.html 时也能运行。 */
+/* 粒子脚本：与 https://flippercn.com/ 的粒子效果 1:1 对齐。
+   对照站使用 canvas-nest v1.0.1（MIT，hustcc/canvas-nest.js），并在脚本标签上配置：
+   color="0,205,205" opacity="0.7" zIndex="-2" count="99"。
+   本文件按该库的实际算法重写：固定 99 个粒子、每帧位移 ±1px、1px 默认黑色点、
+   连线距离平方上限 6000（≈77.46px）、鼠标点距离平方上限 20000（≈141.42px）、
+   鼠标 100~141px 环形区域内每帧向鼠标靠拢偏移的 3%、线宽 t/2、透明度 t+0.2，
+   整个画布 CSS opacity 0.7。独立脚本而非 ES 模块，直接双击 index.html 时也能运行。 */
 (() => {
   'use strict';
   const canvas = document.getElementById('particles');
   const ctx = canvas && canvas.getContext('2d');
   if (!ctx) return;
+
+  // 与对照站脚本标签上的配置严格一致。
+  const COLOR = '0,205,205';
+  const OPACITY = '0.7';
+  const COUNT = 99;
+  const LINK_MAX = 6000;   // 粒子之间：距离平方上限，约 77.46px
+  const MOUSE_MAX = 20000; // 鼠标点：距离平方上限，约 141.42px
+
   const reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const finePointer = window.matchMedia('(pointer: fine)');
-  let width = 0, height = 0, left = 0, top = 0, frame = null, previousTime = null, resizeTimer;
+  let width = 0, height = 0, frame = null;
   let stopped = reduceQuery.matches;
   let points = [];
-  let pointerX = null, pointerY = null;
+  // 鼠标点作为粒子列表末尾的特殊节点；未进入页面时坐标为 null。
+  const pointer = { x: null, y: null, max: MOUSE_MAX };
 
-  // 以下参数恢复为之前“提亮版”的跟随效果（鼠标范围、速度、连线规则与原版一致）。
-  const maxDesktop = 160;
-  const linkRadius = 105;       // 粒子之间连线半径
-  const mouseRadius = 190;      // 鼠标感应半径（原版）
-  const followRate = 1.8;       // 鼠标牵引速度（原版）
-  const innerHold = 0.3;        // 内圈粒子停止向内聚拢的比例（原版）
-  // 颜色：沿用原站青绿 (0,205,205)；亮度系数整体下调 40%（原版 ×0.6）。
-  const RGB = '0,205,205';
-  const COLOR_INTENSITY = 0.6;
-
-  const links = Array.from({ length: 6 }, () => []);
-  const mouseLinks = Array.from({ length: 6 }, () => []);
-
-  function resize() {
-    const oldW = width, oldH = height;
-    left = window.scrollX; top = window.scrollY;
-    width = window.innerWidth; height = window.innerHeight;
-    const ratio = Math.min(window.devicePixelRatio || 1, 1.25);
-    canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
-    canvas.style.width = width + 'px'; canvas.style.height = height + 'px';
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    const small = width < 700 || !finePointer.matches;
-    const count = small ? 30 : Math.min(maxDesktop, Math.max(99, Math.round(width * height / 13000)));
-    if (oldW && oldH && points.length === count) {
-      for (const p of points) { p.x *= width / oldW; p.y *= height / oldH; }
-    } else {
-      // 分格随机初始化，保证鼠标附近不会大片空置。
-      const columns = Math.ceil(Math.sqrt(count * width / height));
-      const rows = Math.ceil(count / columns);
-      points = Array.from({ length: count }, (_, i) => ({
-        x: ((i % columns) + .15 + Math.random() * .7) * width / columns,
-        y: (Math.floor(i / columns) + .15 + Math.random() * .7) * height / rows,
-        vx: (Math.random() - .5) * 55, vy: (Math.random() - .5) * 55
-      }));
-    }
-    canvas.dataset.particleCount = String(count);
+  function resizeCanvas() {
+    width = canvas.width = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
+    height = canvas.height = window.innerHeight || document.documentElement.clientHeight || document.body.clientHeight;
   }
 
-  function addLine(list, p, q, strength) {
-    const i = Math.min(5, Math.max(0, Math.floor(strength * 6)));
-    list[i].push(p.x, p.y, q.x, q.y);
+  function init() {
+    resizeCanvas();
+    points = Array.from({ length: COUNT }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      xa: 2 * Math.random() - 1,
+      ya: 2 * Math.random() - 1,
+      max: LINK_MAX
+    }));
+    canvas.dataset.particleCount = String(COUNT);
   }
 
-  function paintLines(list, isPointer) {
-    ctx.lineWidth = isPointer ? 1.05 : .7;
-    for (let i = 0; i < list.length; i++) {
-      const seg = list[i];
-      if (!seg.length) continue;
-      // 原版透明度分布 ×0.6（颜色浓度降低 40%），空间分布与亮度梯度不变。
-      const alpha = (isPointer ? .24 + i * .115 : .10 + i * .07) * COLOR_INTENSITY;
-      ctx.strokeStyle = `rgba(${RGB},${alpha.toFixed(3)})`;
-      ctx.beginPath();
-      for (let j = 0; j < seg.length; j += 4) {
-        ctx.moveTo(seg[j], seg[j + 1]); ctx.lineTo(seg[j + 2], seg[j + 3]);
-      }
-      ctx.stroke();
-    }
-  }
-
-  function draw(time) {
+  function draw() {
     frame = null;
     if (stopped || document.hidden) return;
-    const elapsed = previousTime === null ? 1 / 60 : Math.min((time - previousTime) / 1000, .04);
-    previousTime = time;
-    const linkLimit = linkRadius * linkRadius, mouseLimit = mouseRadius * mouseRadius;
-    for (const list of links) list.length = 0;
-    for (const list of mouseLinks) list.length = 0;
     ctx.clearRect(0, 0, width, height);
-
-    for (const p of points) {
-      p.x += p.vx * elapsed; p.y += p.vy * elapsed;
-      if (p.x < 0 || p.x > width) { p.vx *= -1; p.x = Math.max(0, Math.min(width, p.x)); }
-      if (p.y < 0 || p.y > height) { p.vy *= -1; p.y = Math.max(0, Math.min(height, p.y)); }
-      if (pointerX !== null) {
-        const dx = pointerX - p.x, dy = pointerY - p.y, d = dx * dx + dy * dy;
-        if (d < mouseLimit) {
-          // 原版跟随：外圈向内牵引，内圈保持（像松绳一样跟着鼠标走）。
-          if (d > mouseLimit * innerHold) {
-            const pull = 1 - Math.exp(-followRate * elapsed);
-            p.x += dx * pull; p.y += dy * pull;
-          }
-          // 鼠标线单独入档：与鼠标位置成对写入。
-          const mi = Math.min(5, Math.max(0, Math.floor((1 - d / mouseLimit) * 6)));
-          mouseLinks[mi].push(p.x, p.y, pointerX, pointerY);
-        }
-      }
-    }
-    // 粒子间连线：只连 105px 内相近粒子，形成线网。
+    const all = points.concat([pointer]);
     for (let i = 0; i < points.length; i++) {
       const p = points[i];
-      for (let j = i + 1; j < points.length; j++) {
-        const q = points[j], dx = p.x - q.x, dy = p.y - q.y, d = dx * dx + dy * dy;
-        if (d < linkLimit) addLine(links, p, q, 1 - d / linkLimit);
+      p.x += p.xa;
+      p.y += p.ya;
+      p.xa *= (p.x > width || p.x < 0) ? -1 : 1;
+      p.ya *= (p.y > height || p.y < 0) ? -1 : 1;
+      // canvas-nest 未设置 fillStyle，粒子点为 1px 默认黑色方块（在深色背景上几乎不可见）。
+      ctx.fillStyle = '#000';
+      ctx.fillRect(p.x - 0.5, p.y - 0.5, 1, 1);
+      for (let j = i + 1; j < all.length; j++) {
+        const q = all[j];
+        if (q.x === null || q.y === null) continue;
+        const dx = p.x - q.x, dy = p.y - q.y, d2 = dx * dx + dy * dy;
+        if (d2 >= q.max) continue;
+        // 鼠标点：100px（max/2）到 141px 之间，粒子每帧向鼠标靠拢偏移的 3%；
+        // 100px 以内不再移动，只保留连线（靠近鼠标的线更亮、更粗）。
+        if (q === pointer && d2 >= q.max / 2) {
+          p.x -= 0.03 * dx;
+          p.y -= 0.03 * dy;
+        }
+        const t = (q.max - d2) / q.max;
+        ctx.beginPath();
+        ctx.lineWidth = t / 2;
+        ctx.strokeStyle = 'rgba(' + COLOR + ',' + (t + 0.2) + ')';
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(q.x, q.y);
+        ctx.stroke();
       }
     }
-    paintLines(links, false); paintLines(mouseLinks, true);
-    ctx.fillStyle = `rgba(${RGB},${(.8 * COLOR_INTENSITY).toFixed(3)})`;
-    for (const p of points) ctx.fillRect(p.x - .75, p.y - .75, 1.5, 1.5);
     schedule();
   }
 
   function schedule() {
-    if (frame === null && !stopped && !document.hidden) frame = window.requestAnimationFrame(draw);
+    if (frame === null && !stopped && !document.hidden) frame = requestAnimationFrame(draw);
   }
   function stop() {
-    if (frame !== null) window.cancelAnimationFrame(frame);
-    frame = null; previousTime = null;
+    if (frame !== null) cancelAnimationFrame(frame);
+    frame = null;
   }
-  const clearPointer = () => { pointerX = null; pointerY = null; };
   function onPointer(event) {
-    if (event.pointerType === 'mouse' || event.pointerType === 'pen') {
-      // clientXY 是视口坐标；若画布相对文档定位则换算平移，避免滚动后错位。
-      pointerX = event.clientX + window.scrollX - left;
-      pointerY = event.clientY + window.scrollY - top;
-    }
+    if (event.pointerType && event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
+    // 画布是 fixed 定位铺满视口，直接使用视口坐标，与 canvas-nest 的 clientX/clientY 一致。
+    pointer.x = event.clientX;
+    pointer.y = event.clientY;
   }
+  function clearPointer() { pointer.x = null; pointer.y = null; }
 
-  resize(); schedule();
-  window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(resize, 120); }, { passive: true });
-  window.addEventListener('scroll', () => { left = window.scrollX; top = window.scrollY; }, { passive: true });
+  init();
+  canvas.style.opacity = OPACITY;
+  schedule();
+
+  window.addEventListener('resize', () => {
+    // 与对照站一致：粒子不重建、不重新分布，只同步画布尺寸避免拉伸裁剪。
+    resizeCanvas();
+  }, { passive: true });
   window.addEventListener('pointermove', onPointer, { passive: true, capture: true });
-  window.addEventListener('pointerdown', onPointer, { passive: true, capture: true });
   document.documentElement.addEventListener('pointerleave', clearPointer);
   window.addEventListener('blur', clearPointer);
   document.addEventListener('visibilitychange', () => { stop(); clearPointer(); schedule(); });

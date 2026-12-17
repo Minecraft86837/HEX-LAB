@@ -38,6 +38,7 @@ npm run build
 
 ### 2026-12-17
 
+- [优化] 粒子效果与 flippercn.com 1:1 对齐（canvas-nest v1.0.1 算法，color 0,205,205 / opacity 0.7 / count 99）：固定 99 个粒子与每帧 ±1px 位移，连线半径 ≈77.5px、鼠标感应半径 ≈141.4px，悬停在 100–141px 环形区域的粒子被缓慢牵引向鼠标，线宽与透明度随距离衰减，粒子点改为与对照站一致的 1px 深色点。
 - 完成 GitHub Pages 部署配置（Settings → Pages 的 Source 设为 GitHub Actions）。
 - 启用 GitHub Actions 作为 Pages 发布来源。
 - 完成网站构建及线上部署验证：重跑失败的部署工作流（第 2 次运行）build 与 deploy 均成功，线上地址 https://minecraft86837.github.io/HEX-LAB/ 可访问，六个页面与 CSS/JS/SVG/模板资源均返回 200。
