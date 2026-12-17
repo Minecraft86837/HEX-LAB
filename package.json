@@ -1,0 +1,12 @@
+{
+  "name": "hex-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "HEX LAB personal digital laboratory",
+  "scripts": {
+    "generate": "node scripts/generate-pages.mjs",
+    "build": "npm run generate && node scripts/build.mjs",
+    "check": "node --check src/main.js && node --check src/particles.js && node --check src/data.js && node --check scripts/generate-pages.mjs && node --check scripts/build.mjs"
+  }
+}

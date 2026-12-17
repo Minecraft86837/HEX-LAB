@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="572" height="572" viewBox="0 0 572 572">
+  <title>HEX LAB 涂鸦底纹（按参考壁纸的分布与大小重绘）</title>
+  <desc>572px 无缝平铺线稿：猫脸、纸飞机、相机、手柄、键盘、咖啡、月牙、星星、代码、芯片、耳机等；灰白细线、无填充。</desc>
+  <!-- 572x572 无缝平铺：图案按 6 行错落分布，大小分三档（小符号≈16px，中图标≈50-70px，大图标≈75-100px） -->
+  <g fill="none" stroke="#b4b4b4" stroke-opacity=".34" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(18 20)"><path d="M8 0v16m-8-8h16"/></g>
+    <g transform="translate(96 26)"><path d="M8 0l8 8-8 8-8-8Z"/></g>
+    <g transform="translate(214 16) scale(1) rotate(-5 24.0 17.0)"><rect x="2" y="2" width="48" height="34" rx="6"/><path d="M10 12l7 5-7 5M22 22h20"/></g>
+    <g transform="translate(300 20) scale(1) rotate(6 25.0 21.0)"><path d="M6 2h38q6 0 6 6v18q0 6-6 6H24L10 44l3-12H6q-6 0-6-6V8q0-6 6-6Z"/><path d="M10 13h28M10 21h18"/></g>
+    <g transform="translate(406 26) scale(0.95)"><path d="M8 4 0 14l8 10M40 4l8 10-8 10M30 0l-8 28"/></g>
+    <g transform="translate(486 26) scale(0.85)"><path d="M8 0v16m-8-8h16"/></g>
+    <g transform="translate(534 46)"><path d="M8 0l8 8-8 8-8-8Z"/></g>
+    <g transform="translate(56 92) scale(1) rotate(-8 24.0 26.0)"><path d="M22 2C4 8 0 30 12 42c12 12 30 8 36-4-16 10-36-8-28-26z"/></g>
+    <g transform="translate(186 92)"><path d="M12 0l3 8 9 1-7 5 2 9-8-5-8 5 2-9-7-5 9-1Z"/></g>
+    <g transform="translate(18 128) scale(1) rotate(-11 39.0 29.0)"><path d="M0 26 78 0 60 58 42 42 30 54l2-22L62 8 32 42"/></g>
+    <g transform="translate(290 96) scale(1) rotate(-8 53.5 30.0)"><path d="M16 0h62q18 0 22 20l8 28q2 12-8 12-6 0-11-10l-6-12H30l-6 12q-5 10-11 10-10 0-8-12L13 20Q17 0 36 0Z"/><path d="M24 18v16m-8-8h16"/><path d="M62 16h3M70 26h3"/></g>
+    <g transform="translate(486 98) scale(0.95)"><path d="M12 0l3 8 9 1-7 5 2 9-8-5-8 5 2-9-7-5 9-1Z"/></g>
+    <g transform="translate(206 162) scale(0.9)"><path d="M8 0v16m-8-8h16"/></g>
+    <g transform="translate(30 180)"><path d="M28 0l8 20 21 1-17 13 6 21-18-12-18 12 7-21-17-13 21-1Z"/></g>
+    <g transform="translate(150 208) scale(1) rotate(-5 34.0 30.0)"><path d="M4 10h40v22q0 16-20 16T4 32ZM44 16h6q16 9 0 18h-6M-2 50h52M14 2q-5-6 0-12m10 12q-5-6 0-12m10 12q-5-6 0-12"/></g>
+    <g transform="translate(252 182) scale(1) rotate(4 38.5 33.0)"><path d="M10 26 Q10 12 24 10 Q42 6 60 10 Q74 12 74 26 Q80 40 76 52 Q70 68 42 68 Q14 68 8 52 Q4 40 10 26Z"/><path d="M10 28 L6 2 L28 14 M74 28 L78 2 L56 14"/><path d="M24 38v7m36-7v7M39 44l3 3 3-3M31 52q11 7 22 0M12 42l-9-3m9 11-8 5M70 42l9-3m-9 11 8 5"/></g>
+    <g transform="translate(438 206) scale(1) rotate(7 37.0 31.0)"><path d="M2 12h14l6-10h28l6 10h14q6 0 6 6v40q0 6-6 6H8q-6 0-6-6V18q0-6 6-6Z"/><circle cx="38" cy="36" r="15"/><circle cx="38" cy="36" r="7"/><path d="M60 16h8"/></g>
+    <g transform="translate(496 170) scale(0.9)"><path d="M14 26Q0 14 6 5t8 5q2-14 8-5t-8 21Z"/></g>
+    <g transform="translate(92 296) scale(0.9)"><path d="M12 0l3 8 9 1-7 5 2 9-8-5-8 5 2-9-7-5 9-1Z"/></g>
+    <g transform="translate(178 290) scale(1) rotate(10 24.0 26.0)"><path d="M22 2C4 8 0 30 12 42c12 12 30 8 36-4-16 10-36-8-28-26z"/></g>
+    <g transform="translate(270 290) scale(1) rotate(4 34.0 29.5)"><path d="M26 0c16 0 27 12 27 27 0 12-8 18-10 27H9C7 45-1 39-1 27 0 12 11 0 26 0ZM11 45h28M15 51h20M21 59h8"/><path d="M15 26l8 6m10-6-6 6M-4 6l-6-5m62 5 6-5"/></g>
+    <g transform="translate(368 300) scale(0.85)"><path d="M12 0l3 8 9 1-7 5 2 9-8-5-8 5 2-9-7-5 9-1Z"/></g>
+    <g transform="translate(398 352) scale(0.6) rotate(-6 24.0 26.0)"><path d="M22 2C4 8 0 30 12 42c12 12 30 8 36-4-16 10-36-8-28-26z"/></g>
+    <g transform="translate(470 292)"><path d="M0 8h48M0 20h48M0 32h48M16 0v14M34 12v14M22 24v14"/></g>
+    <g transform="translate(546 300)"><path d="M8 0l8 8-8 8-8-8Z"/></g>
+    <g transform="translate(30 356) scale(0.6)"><path d="M8 4 0 14l8 10M40 4l8 10-8 10M30 0l-8 28"/></g>
+    <g transform="translate(30 410) scale(1.05) rotate(-5 36.0 14.5)"><path d="M6 36a30 30 0 0 1 60 0"/><rect x="0" y="32" width="14" height="26" rx="6"/><rect x="58" y="32" width="14" height="26" rx="6"/></g>
+    <g transform="translate(170 404) scale(0.6) rotate(-4 34.0 30.0)"><path d="M4 10h40v22q0 16-20 16T4 32ZM44 16h6q16 9 0 18h-6M-2 50h52M14 2q-5-6 0-12m10 12q-5-6 0-12m10 12q-5-6 0-12"/></g>
+    <g transform="translate(258 404) scale(1) rotate(6 43.0 22.0)"><rect x="2" y="2" width="86" height="44" rx="8"/><path d="M12 12h64M12 22h64M12 32h38M60 32h8M74 32h8"/></g>
+    <g transform="translate(432 392) scale(1) rotate(-8 30.0 30.0)"><rect x="8" y="8" width="44" height="44" rx="8"/><rect x="18" y="18" width="24" height="24" rx="3"/><path d="M17 0v8m12-8v8m12-8v8M17 52v8m12-8v8m12-8v8M0 17h8m-8 12h8m-8 12h8M52 17h8m-8 12h8m-8 12h8"/></g>
+    <g transform="translate(548 404) scale(0.9)"><path d="M8 0v16m-8-8h16"/></g>
+    <g transform="translate(150 456) scale(0.85)"><path d="M8 0l8 8-8 8-8-8Z"/></g>
+    <g transform="translate(500 448) scale(0.55) rotate(14 21.5 16.0)"><path d="M0 26 78 0 60 58 42 42 30 54l2-22L62 8 32 42"/></g>
+    <g transform="translate(12 506) scale(0.6) rotate(-4 24.0 26.0)"><path d="M22 2C4 8 0 30 12 42c12 12 30 8 36-4-16 10-36-8-28-26z"/></g>
+    <g transform="translate(72 508) scale(0.6)"><path d="M8 4 0 14l8 10M40 4l8 10-8 10M30 0l-8 28"/></g>
+    <g transform="translate(136 486) scale(0.78)"><path d="M28 0l8 20 21 1-17 13 6 21-18-12-18 12 7-21-17-13 21-1Z"/></g>
+    <g transform="translate(286 494) scale(0.92) rotate(8 26.0 15.0)"><path d="M26 42a5 5 0 1 0 0-10 5 5 0 0 0 0 10ZM10 22a22 22 0 0 1 32 0M0 12a36 36 0 0 1 52 0"/></g>
+    <g transform="translate(366 514) scale(0.9)"><path d="M12 0l3 8 9 1-7 5 2 9-8-5-8 5 2-9-7-5 9-1Z"/></g>
+    <g transform="translate(430 510)"><path d="M0 8h48M0 20h48M0 32h48M16 0v14M34 12v14M22 24v14"/></g>
+    <g transform="translate(512 502) scale(0.58) rotate(3 34.0 30.0)"><path d="M4 10h40v22q0 16-20 16T4 32ZM44 16h6q16 9 0 18h-6M-2 50h52M14 2q-5-6 0-12m10 12q-5-6 0-12m10 12q-5-6 0-12"/></g>
+    <g transform="translate(40 556) scale(0.8)"><path d="M8 0v16m-8-8h16"/></g>
+    <g transform="translate(548 548) scale(0.8)"><path d="M8 0l8 8-8 8-8-8Z"/></g>
+  </g>
+</svg>

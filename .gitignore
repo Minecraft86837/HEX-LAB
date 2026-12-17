@@ -1,0 +1,25 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+
+# 本地报告与编辑器临时文件（含本机绝对路径 / 不属于站点运行资源）
+*.miora
+# 含本机路径的个人报告（不公开上传，保留在本地）
+*_REPORT.txt
+PROJECT_REPORT.txt
+PROGRESS.md
+DOODLE_LAYOUT_REPORT.txt
+UI_ALIGNMENT_REPORT.txt
+BG_ALIGN_REPORT.txt
+TECH_DOODLES_REPORT.txt
+PARTICLE_REPORT.txt
+PARTICLE_TONE_REPORT.txt
+PARTICLE_COLOR_REPORT.txt
+NEURAL_LINK_REPORT.txt
+WALLPAPER_REPORT.txt
+AMBIENT_BACKGROUND_REPORT.txt
+LOCAL_FILE_FIX_REPORT.txt
