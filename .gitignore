@@ -25,3 +25,4 @@ AMBIENT_BACKGROUND_REPORT.txt
 LOCAL_FILE_FIX_REPORT.txt
 # 本次执行报告（含本机路径，不公开上传）
 HEX-LAB_GitHub_*执行报告*.txt
+HEX-LAB_GitHub_*报告*.txt

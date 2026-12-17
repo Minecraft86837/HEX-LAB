@@ -38,6 +38,9 @@ npm run build
 
 ### 2026-12-17
 
+- 完成 GitHub Pages 部署配置（Settings → Pages 的 Source 设为 GitHub Actions）。
+- 启用 GitHub Actions 作为 Pages 发布来源。
+- 完成网站构建及线上部署验证：重跑失败的部署工作流（第 2 次运行）build 与 deploy 均成功，线上地址 https://minecraft86837.github.io/HEX-LAB/ 可访问，六个页面与 CSS/JS/SVG/模板资源均返回 200。
 - 完成 HEX LAB 独立 GitHub 仓库初始化。
 - 完成项目源目录身份核验。
 - 完成项目文件安全检查。
